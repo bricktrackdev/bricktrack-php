@@ -82,7 +82,7 @@ trait Operations
     }
 
     /**
-     * Price history of any set number. Every price BrickTrack read for a set number on a marketplace over the period, whoever tracks it, oldest first, with the lowest, highest and average of those prices. A history of more than 5000 points is thinned evenly, keeping its first a…
+     * Price history of any set number. Every price BrickTrack read for a set number on a marketplace over the period, whoever tracks it, oldest first, with the lowest, highest and average of those prices. A price the store gave in another currency than the marketplace's isn't p…
      *
      * `GET /history`
      *
@@ -142,7 +142,7 @@ trait Operations
      * `POST /products`
      *
      * @param array{product: string, marketplace?: string, target_price?: int|float, interval_minutes?: int, wait?: bool} $params
-     *   - product (required): set number (75192) or LEGO product link
+     *   - product (required): set number (75192) or LEGO product link.
      *   - marketplace: LEGO store, e.g. com for lego.com/en-us. A product link sets it on its own.
      *   - target_price: Email the owner when the price goes at or below this amount (on the free plan, for the first 5 products with an alert). null removes it.
      *   - interval_minutes: Minutes between two checks (1440 = daily). Checks faster than daily need a plan or a credit pack: every 60 minutes with a pack or Starter, 30 with Pro, 5 with…
@@ -166,7 +166,7 @@ trait Operations
      *   - target_price: Email the owner when the price goes at or below this amount (on the free plan, for the first 5 products with an alert). null removes it.
      *   - interval_minutes: Minutes between two checks (1440 = daily). Checks faster than daily need a plan or a credit pack: every 60 minutes with a pack or Starter, 30 with Pro, 5 with…
      *   - alert_on_drop: Email when the price drops or the product is back in stock (on the free plan, for the first 5 products with an alert)
-     *   - paused: Stop checking (and charging) for now; false resumes
+     *   - paused: Stop checking (and charging) for now; false resumes, unless our team paused it (paused_by_team)
      */
     public function updateProduct(array $params, ?RequestOptions $options = null): JsonResponse
     {
